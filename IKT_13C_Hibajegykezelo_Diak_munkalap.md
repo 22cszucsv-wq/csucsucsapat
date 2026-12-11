@@ -50,14 +50,14 @@ x
 
 |**ID**|**Próba**|**Elvárt eredmény**|**Tényleges**|
 |---|---|---|---|
-|T1|Induló alkalmazásnál nyissátok meg<br>a weboldalt.|GET 200. Három minta látható valódi API-<br>adatból.||
-|T2|Küldjetek be érvényes hibát az<br>űrlapon.|POST 201. Egy új UJ hibajegy jelenik meg<br>oldalfrissítés nélkül.||
-|T3|Postmanben küldjetek be 9<br>karakteres leírást.|POST 400 és hibaüzenet JSON-ban. A lista<br>változatlan.||
+|T1|Induló alkalmazásnál nyissátok meg<br>a weboldalt.|GET 200. Három minta látható valódi API-<br>adatból.|GET 200 megjelent mind a 3 induló minta a táblázatban|
+|T2|Küldjetek be érvényes hibát az<br>űrlapon.|POST 201. Egy új UJ hibajegy jelenik meg<br>oldalfrissítés nélkül.|POST 201 a 4-es ID-jű új UJ hibajegy rögtön megjelent a lista végén frissítés nélkül|
+|T3|Postmanben küldjetek be 9<br>karakteres leírást.|POST 400 és hibaüzenet JSON-ban. A lista<br>változatlan.|POST 400 visszajött a hibaüzenet JSON-ban a lista változatlan maradt|
 |T4|A T2 során létrehozott jegyet<br>léptessétek kétszer az oldalon.|Két PATCH 200. A lista előbb FOLYAMATBAN,<br>majd MEGOLDVA állapotot mutat.|Két PATCH 200 először FOLYAMATBAN lett aztán MEGOLDVA és eltűnt az aktív gomb|
-|T5|Postmanben egy UJ jegyhez<br>küldjetek MEGOLDVA állapotot.|PATCH 409 és hibaüzenet JSON-ban. A jegy<br>UJ marad.||
-|T6|Érvényes állapottal kérjetek<br>módosítást egy nem létező<br>azonosítóra.|PATCH 404 és hibaüzenet JSON-ban. A lista<br>változatlan.||
-|T7|Töltsetek ki érvényes űrlapot.<br>Állítsátok le a szervert, majd a<br>nyitva maradt oldalon próbáljatok<br>menteni.|A felület jelzi, hogy a szerver nem érhető el.<br>A beírt adatok megmaradnak.||
-|T8|Nyissatok meg egy UJ jegyet két<br>lapon. Léptessétek az első lapon,<br>majd frissítés nélkül próbáljátok<br>ugyanezt a másodikon.|A második PATCH 409. A felületen<br>megjelenik a szerver üzenete.||
+|T5|Postmanben egy UJ jegyhez<br>küldjetek MEGOLDVA állapotot.|PATCH 409 és hibaüzenet JSON-ban. A jegy<br>UJ marad.|PATCH 409 visszajött a tiltott állapotváltás JSON üzenet a jegy UJ maradt|
+|T6|Érvényes állapottal kérjetek<br>módosítást egy nem létező<br>azonosítóra.|PATCH 404 és hibaüzenet JSON-ban. A lista<br>változatlan.|PATCH 404 nem található JSON hibaüzenet a lista nem változott|
+|T7|Töltsetek ki érvényes űrlapot.<br>Állítsátok le a szervert, majd a<br>nyitva maradt oldalon próbáljatok<br>menteni.|A felület jelzi, hogy a szerver nem érhető el.<br>A beírt adatok megmaradnak.|Elsőre csak konzolhiba volt javítás után kiírta az oldal hogy nem érhető el a szerver és a mezők tartalma is megmaradt|
+|T8|Nyissatok meg egy UJ jegyet két<br>lapon. Léptessétek az első lapon,<br>majd frissítés nélkül próbáljátok<br>ugyanezt a másodikon.|A második PATCH 409. A felületen<br>megjelenik a szerver üzenete.|Második lapon PATCH 409 jött vissza és megjelent a felületen a szerver hibaüzenete|
 
 
 
