@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iskolai hibajegykezelő</title>
+    <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+  </head>
+  <body>
+    <header><div class="brand">IT<span>•</span>HELP</div><div><small>ISKOLAI INFORMATIKAI RENDSZER</small><h1>Hibajegykezelő</h1></div></header>
+    <main>
+      <section class="intro"><div><small>ÜDVÖZLÜNK A HIBABEJELENTŐBEN</small><h2>Mi nem működik?</h2><p>Jelentsd be a problémát, és kövesd nyomon a javítás állapotát.</p></div><span class="active">● Rendszer aktív</span></section>
+      <section class="stats">
+        <div><small>Összes hibajegy</small><b id="osszes-szam">–</b></div><div><small>Új bejelentés</small><b id="uj-szam">–</b></div>
+        <div><small>Folyamatban</small><b id="folyamatban-szam">–</b></div><div><small>Megoldva</small><b id="megoldva-szam">–</b></div>
+      </section>
+      <div id="uzenet" class="message" role="alert" hidden></div>
+      <section class="panel"><small>ÚJ BEJELENTÉS</small><h2>Hiba rögzítése</h2>
+        <form id="hibajegy-form"><div class="form-grid">
+            <label>Helyszín<input id="helyszin" type="text" placeholder="Pl. Gépterem, 5-ös gép" required></label>
+            <label>Kategória<select id="kategoria" required><option value="">Válassz kategóriát</option><option value="HARDVER">Hardver</option><option value="SZOFTVER">Szoftver</option><option value="HALOZAT">Hálózat</option></select></label>
+            <label class="wide">Hiba leírása<textarea id="leiras" minlength="10" maxlength="200" placeholder="Írd le röviden a problémát (10–200 karakter)..." required></textarea><small id="karakter-szam" class="counter">0 / 200</small></label>
+          </div><div class="form-bottom"><span>A hibajegy mentés után automatikusan ÚJ állapotot kap.</span><button id="kuldes-gomb" type="submit">Hibajegy beküldése →</button></div></form>
+      </section>
+      <section class="panel"><div class="list-head"><div><small>NYILVÁNTARTÁS</small><h2>Bejelentett hibák</h2></div><button class="secondary" id="frissites-gomb" type="button">↻ Frissítés</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Azonosító</th><th>Helyszín</th><th>Kategória</th><th>Leírás</th><th>Állapot</th><th>Művelet</th></tr></thead><tbody id="hibajegy-lista"><tr><td colspan="6" class="empty">Hibajegyek betöltése...</td></tr></tbody></table></div>
+        <p class="footnote">Az adatok a Spring Boot szerverről érkeznek.</p>
+      </section>
+      <footer><span>IT•HELP – Iskolai hibajegykezelő</span><span>IKT projektmunka II.</span></footer>
+    </main></body></html>
